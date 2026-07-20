@@ -23,8 +23,9 @@ contract FundMeInteractionTest is Test {
 
     function testUserCanFundInteractions() public {
         FundFundMe fundFundMe = new FundFundMe();
+        vm.deal(address(fundFundMe), STARTING_BALANCE);
         fundFundMe.fundFundMe(address(fundMe));
-        
+
         WithdrawFundMe withdrawFundMe = new WithdrawFundMe();
         withdrawFundMe.withdrawFundMe(address(fundMe));
         assert(address(fundMe).balance == 0);

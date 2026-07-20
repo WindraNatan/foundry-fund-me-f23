@@ -13,10 +13,7 @@ contract FundFundMe is Script {
     uint256 constant SEND_VALUE = 0.01 ether;
 
     function fundFundMe(address mostRecentDeployed) public {
-        vm.startBroadcast();
         FundMe(payable(mostRecentDeployed)).fund{value: SEND_VALUE}();
-        vm.stopBroadcast();
-
         console.log("Funded FundMe with %s", SEND_VALUE);
     }
 
