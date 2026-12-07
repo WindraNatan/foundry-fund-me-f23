@@ -14,7 +14,6 @@ contract DeployFundMe is Script {
 
         // AFTER startBroadcast -> "real" tx
         vm.startBroadcast();
-        //mock
         FundMe fundMe = new FundMe(ethUsdPriceFeed);
         vm.stopBroadcast();
         return fundMe;
